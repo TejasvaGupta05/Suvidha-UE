@@ -32,9 +32,9 @@ export default function Header() {
 
             {/* Right — Government badges */}
             <div className="hidden sm:flex items-center gap-4">
-              <img src="/ANE.jpg" alt="ANE" className="h-8 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
-              <img src="/meity.png" alt="MeitY" className="h-8 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
-              <img src="/G20_India_LogoforUSP.png" alt="G20 India" className="h-8 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
+              <img src="/ANE.jpg" alt="ANE" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
+              <img src="/meity.png" alt="MeitY" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
+              <img src="/G20_India_LogoforUSP.png" alt="G20 India" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
             </div>
           </div>
         </div>

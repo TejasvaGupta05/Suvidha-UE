@@ -19,7 +19,7 @@ export default function CategorySelect() {
   ]
 
   const handleSelect = (categoryId) => {
-    navigate('/qr', { state: { category: categoryId } })
+    navigate(`/service/${categoryId}`)
   }
 
   return (

@@ -14,7 +14,12 @@ const ServiceScreen = () => {
     gas: { title: t('gas'), icon: '🔥', theme: 'bg-orange-50 text-orange-600', border: 'border-orange-200' },
     sanitation: { title: t('sanitation'), icon: '🗑️', theme: 'bg-green-50 text-green-600', border: 'border-green-200' },
     municipal: { title: t('municipal'), icon: '🏛️', theme: 'bg-indigo-50 text-indigo-600', border: 'border-indigo-200' },
-    smartcity: { title: t('smartcity'), icon: '🏙️', theme: 'bg-purple-50 text-purple-600', border: 'border-purple-200' }
+    smartcity: { title: t('smartcity'), icon: '🏙️', theme: 'bg-purple-50 text-purple-600', border: 'border-purple-200' },
+    road: { title: t('road'), icon: '🛣️', theme: 'bg-gray-50 text-gray-600', border: 'border-gray-200' },
+    safety: { title: t('safety'), icon: '🛡️', theme: 'bg-red-50 text-red-600', border: 'border-red-200' },
+    noise: { title: t('noise'), icon: '🔊', theme: 'bg-amber-50 text-amber-600', border: 'border-amber-200' },
+    parks: { title: t('parks'), icon: '🌳', theme: 'bg-emerald-50 text-emerald-600', border: 'border-emerald-200' },
+    other: { title: t('other'), icon: '📋', theme: 'bg-slate-50 text-slate-600', border: 'border-slate-200' }
   })
   
   const serviceData = getServiceData(t)

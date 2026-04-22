@@ -29,9 +29,9 @@ function App() {
               {/* Kiosk terminal screens */}
               <Route path="/" element={<LanguageSelect />} />
               <Route path="/home" element={<MainMenu />} />
-              <Route path="/service/:type" element={<ServiceScreen />} />
-              <Route path="/service/:type/pay" element={<PayBillFlow />} />
-              <Route path="/service/:type/new" element={<NewConnectionFlow />} />
+              <Route path="/service/:serviceId" element={<ServiceScreen />} />
+              <Route path="/service/:serviceId/pay" element={<PayBillFlow />} />
+              <Route path="/service/:serviceId/new" element={<NewConnectionFlow />} />
               <Route path="/categories" element={<CategorySelect />} />
               <Route path="/qr/:sessionId" element={<QRDisplay />} />
 
