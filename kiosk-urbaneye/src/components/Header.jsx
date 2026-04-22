@@ -1,7 +1,12 @@
 import { motion } from 'framer-motion'
-import { Shield } from 'lucide-react'
+import { Shield, User } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 export default function Header() {
+  const { user } = useAuth()
+  const navigate = useNavigate()
+  
   return (
     <header role="banner" className="w-full shadow-md z-50 relative">
       {/* Indian tricolor bar */}
@@ -30,11 +35,25 @@ export default function Header() {
               </div>
             </div>
 
-            {/* Right — Government badges */}
-            <div className="hidden sm:flex items-center gap-4">
-              <img src="/ANE.jpg" alt="ANE" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
-              <img src="/meity.png" alt="MeitY" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
-              <img src="/G20_India_LogoforUSP.png" alt="G20 India" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
+            {/* Right — Government badges & Profile */}
+            <div className="flex items-center gap-4">
+              <div className="hidden sm:flex items-center gap-4 border-r border-slate-200 pr-4">
+                <img src="/ANE.jpg" alt="ANE" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
+                <img src="/meity.png" alt="MeitY" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
+                <img src="/G20_India_LogoforUSP.png" alt="G20 India" className="h-12 object-contain mix-blend-multiply bg-slate-50 border border-slate-100 rounded px-2 py-1" />
+              </div>
+              
+              {user && (
+                <button
+                  onClick={() => navigate('/profile')}
+                  className="flex items-center justify-center gap-2 bg-slate-50 hover:bg-blue-50 text-assam-blue border border-slate-200 hover:border-assam-blue rounded-full px-4 py-2 transition-colors font-bold focus:outline-none focus:ring-4 focus:ring-blue-100"
+                >
+                  <div className="w-8 h-8 rounded-full bg-assam-blue text-white flex items-center justify-center">
+                    <User size={18} />
+                  </div>
+                  <span className="hidden sm:inline">Profile</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
