@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Sun, Moon, Volume2, VolumeX, Globe } from "lucide-react";
 import { useLanguage } from '../context/LanguageContext';
+import { useAccessibilityContext } from '../context/AccessibilityContext';
 
 const LANGUAGES = [
   { code: "en", label: "English" },
@@ -16,6 +17,7 @@ const STEP = 0.1;
 
 export default function AccessibilityBar() {
   const { lang, setLang, t } = useLanguage();
+  const { screenReaderEnabled, toggleScreenReader, announce } = useAccessibilityContext();
 
   /* ── Theme ─────────────────────────────────────── */
   const [isDark, setIsDark] = useState(() => {
@@ -50,29 +52,6 @@ export default function AccessibilityBar() {
   const resetFont = useCallback(() => {
     setFontScale(1);
   }, []);
-
-  /* ── Screen Reader ─────────────────────────────── */
-  const [screenReader, setScreenReader] = useState(() => {
-    return localStorage.getItem("kiosk-screen-reader") === "on";
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-screen-reader",
-      screenReader ? "on" : "off"
-    );
-    localStorage.setItem(
-      "kiosk-screen-reader",
-      screenReader ? "on" : "off"
-    );
-    if (screenReader) {
-      const msg = new SpeechSynthesisUtterance("Screen reader mode enabled");
-      msg.rate = 0.9;
-      window.speechSynthesis?.speak(msg);
-    } else {
-      window.speechSynthesis?.cancel();
-    }
-  }, [screenReader]);
 
   /* ── Language ───────────────────────────────────── */
   // Pulled from LanguageContext
@@ -135,15 +114,22 @@ export default function AccessibilityBar() {
 
       {/* Screen Reader */}
       <button
-        className={`a11y-btn ${screenReader ? "a11y-btn--on" : ""}`}
-        onClick={() => setScreenReader((s) => !s)}
+        className={`a11y-btn ${screenReaderEnabled ? "a11y-btn--on" : ""}`}
+        onClick={() => {
+          toggleScreenReader();
+          setTimeout(() => {
+            if (!screenReaderEnabled) {
+              announce("Screen reader enabled. Use arrow keys to navigate. Focus will be announced automatically.");
+            }
+          }, 100);
+        }}
         aria-label={
-          screenReader ? "Disable screen reader" : "Enable screen reader"
+          screenReaderEnabled ? "Disable screen reader" : "Enable screen reader"
         }
-        aria-pressed={screenReader}
+        aria-pressed={screenReaderEnabled}
         title="Screen Reader"
       >
-        {screenReader ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        {screenReaderEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
         <span className="a11y-btn-text">Screen Reader</span>
       </button>
 
