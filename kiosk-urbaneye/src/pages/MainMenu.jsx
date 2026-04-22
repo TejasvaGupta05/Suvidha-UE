@@ -93,7 +93,10 @@ export default function MainMenu() {
            className="mt-8 flex justify-center max-w-6xl mx-auto w-full"
         >
            <button
-             onClick={() => navigate('/categories')}
+             onClick={() => {
+               const sessionId = `complaint-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+               navigate(`/qr/${sessionId}`)
+             }}
              className="w-full md:w-2/3 group relative overflow-hidden bg-gradient-to-r from-assam-blue to-blue-900 text-white p-6 rounded-2xl shadow-xl hover:shadow-2xl flex items-center justify-between focus:outline-none focus:ring-4 focus:ring-blue-400"
            >
               <div className="flex items-center gap-6">

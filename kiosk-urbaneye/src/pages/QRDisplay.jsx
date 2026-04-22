@@ -7,13 +7,16 @@ import QRCodeBlock from '../components/QRCodeBlock'
 const QR_EXPIRY = 300 // 5 minutes in seconds
 
 export default function QRDisplay() {
-  const { sessionId } = useParams()
+  const { sessionId: paramSessionId } = useParams()
   const navigate = useNavigate()
   const [timeLeft, setTimeLeft] = useState(QR_EXPIRY)
   const timerRef = useRef(null)
 
+  // Generate session ID if not provided in params
+  const sessionId = paramSessionId || `complaint-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  
   // Extract category from session ID
-  const category = sessionId?.split('-')[0] || 'general'
+  const category = sessionId?.split('-')[0] || 'complaint'
 
   // Build the complaint URL (for QR)
   const complaintUrl = `${window.location.origin}/report/${sessionId}`
@@ -50,11 +53,11 @@ export default function QRDisplay() {
       {/* Back */}
       <div className="w-full max-w-2xl mb-4">
         <motion.button
-          onClick={() => navigate('/categories')}
+          onClick={() => navigate('/home')}
           whileHover={{ x: -3 }}
           whileTap={{ scale: 0.95 }}
           className="touch-target inline-flex items-center gap-2 font-bold text-xl text-gray-700 hover:text-assam-blue px-6 py-4 rounded-xl shadow-md bg-white border border-gray-100 transition-colors"
-          aria-label="Go back to category selection"
+          aria-label="Go back to main menu"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back</span>
@@ -73,15 +76,20 @@ export default function QRDisplay() {
           {category.replace(/-/g, ' ')}
         </div>
 
-        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-gray-800 mb-2">
-          Scan to Report
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-gray-800 mb-3">
+          Report Your Grievance
         </h2>
-        <p className="text-lg text-gray-600 mb-6 px-4">
-          Open your phone camera and scan the QR code below to file your complaint
+        <p className="text-xl text-assam-blue font-semibold mb-2">
+          Simply Scan & Register Your Complaint
+        </p>
+        <p className="text-base text-gray-600 mb-8 px-4">
+          Use your phone camera to scan the QR code below to instantly register and file your complaint
         </p>
 
         {/* QR Code */}
-        <QRCodeBlock value={complaintUrl} category={category} />
+        <div className="my-8 flex justify-center">
+          <QRCodeBlock value={complaintUrl} category={category} />
+        </div>
 
         {/* Timer */}
         <div

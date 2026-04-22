@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
+import { AccessibilityProvider } from './context/AccessibilityContext'
 import LanguageSelect from './pages/LanguageSelect'
 import MainMenu from './pages/MainMenu'
 import ServiceScreen from './pages/ServiceScreen'
-import CategorySelect from './pages/CategorySelect'
 import QRDisplay from './pages/QRDisplay'
 import ComplaintForm from './pages/ComplaintForm'
 import SuccessScreen from './pages/SuccessScreen'
@@ -11,11 +11,13 @@ import PayBillFlow from './pages/PayBillFlow'
 import NewConnectionFlow from './pages/NewConnectionFlow'
 import Header from './components/Header'
 import AccessibilityBar from './components/AccessibilityBar'
+import RouteAnnouncer from './components/RouteAnnouncer'
 
 function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <AccessibilityProvider>
+        <BrowserRouter>
         {/* Skip-to-content for accessibility */}
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -24,6 +26,7 @@ function App() {
         <div className="min-h-screen flex flex-col">
           <AccessibilityBar />
           <Header />
+          <RouteAnnouncer />
           <main id="main-content" role="main" className="flex-1">
             <Routes>
               {/* Kiosk terminal screens */}
@@ -32,7 +35,6 @@ function App() {
               <Route path="/service/:serviceId" element={<ServiceScreen />} />
               <Route path="/service/:serviceId/pay" element={<PayBillFlow />} />
               <Route path="/service/:serviceId/new" element={<NewConnectionFlow />} />
-              <Route path="/categories" element={<CategorySelect />} />
               <Route path="/qr/:sessionId" element={<QRDisplay />} />
 
               {/* Mobile screens (after QR scan) */}
@@ -42,6 +44,7 @@ function App() {
           </main>
         </div>
       </BrowserRouter>
+      </AccessibilityProvider>
     </LanguageProvider>
   )
 }

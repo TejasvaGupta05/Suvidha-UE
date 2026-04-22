@@ -34,7 +34,7 @@ export default function KioskHome() {
   }, [])
 
   const handleStart = () => {
-    navigate('/categories')
+    navigate('/home')
   }
 
   return (
