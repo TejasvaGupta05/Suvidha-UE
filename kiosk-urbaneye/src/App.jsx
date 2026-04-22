@@ -6,6 +6,8 @@ import { AccessibilityProvider } from './context/AccessibilityContext'
 import LanguageSelect from './pages/LanguageSelect'
 import MainMenu from './pages/MainMenu'
 import ServiceScreen from './pages/ServiceScreen'
+import LodgeComplaint from './pages/LodgeComplaint'
+import TrackStatus from './pages/TrackStatus'
 import QRDisplay from './pages/QRDisplay'
 import ComplaintForm from './pages/ComplaintForm'
 import ComplaintReview from './pages/ComplaintReview'
@@ -63,6 +65,8 @@ function App() {
               <Route path="/service/:serviceId" element={<ServiceScreen />} />
               <Route path="/service/:serviceId/pay" element={<PayBillFlow />} />
               <Route path="/service/:serviceId/new" element={<NewConnectionFlow />} />
+              <Route path="/service/:serviceId/complaint" element={<LodgeComplaint />} />
+              <Route path="/service/:serviceId/trackStatus" element={<TrackStatus />} />
               <Route path="/qr/:sessionId" element={<QRDisplay />} />
               <Route path="/review/:sessionId" element={<ComplaintReview />} />
 
