@@ -42,9 +42,19 @@ export default function QRDisplay() {
     setTimeLeft(QR_EXPIRY)
   }
 
+  // Simulate mobile app completing the form
+  useEffect(() => {
+    const simulationTimer = setTimeout(() => {
+      // In a real app we would poll a backend or use websockets to detect when the mobile user finished form submission
+      navigate(`/review/${sessionId}`)
+    }, 6000)
+
+    return () => clearTimeout(simulationTimer)
+  }, [navigate, sessionId])
+
   return (
     <section
-      className="flex-1 flex flex-col items-center min-h-[calc(100vh-5rem)] px-4 py-6 sm:py-10"
+      className="flex-1 flex flex-col items-center h-[calc(100vh-5.5rem)] px-4 py-6 sm:py-10 overflow-hidden"
       aria-label="Scan QR code to submit complaint"
     >
       {/* Back */}
@@ -98,16 +108,14 @@ export default function QRDisplay() {
         </div>
 
         {/* Refresh */}
-        <motion.button
+        <button
           onClick={handleRefresh}
-          whileHover={{ rotate: 180 }}
-          whileTap={{ scale: 0.9 }}
           className="touch-target mt-8 inline-flex items-center justify-center gap-2 text-lg font-bold text-assam-blue hover:text-assam-blue/80 transition-colors px-6 py-3 rounded-xl border-2 border-assam-blue/20 hover:bg-assam-blue/5 w-full"
           aria-label="Generate a new QR code"
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Generate New QR</span>
-        </motion.button>
+        </button>
 
         {/* Instructions */}
         <div className="mt-6 pt-6 border-t border-gray-100">

@@ -15,14 +15,16 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  height: 100vh;
+  overflow: hidden;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #F0F4F8;
   color: #1A1A2E;
-  min-height: 100vh;
-  overflow-x: hidden;
+  height: 100vh;
+  overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -59,22 +61,14 @@ body {
   top: 0;
 }
 
-/* ── Scrollbar ──────────────────────────────────── */
+/* ── Scrollbar (hidden for kiosk) ───────────────── */
 ::-webkit-scrollbar {
-  width: 8px;
+  display: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #E2E8F0;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #94A3B8;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #64748B;
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* ── Glass Morphism Utilities ───────────────────── */
@@ -116,6 +110,7 @@ body {
 
 /* ── Reduced Motion ─────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -298,6 +293,7 @@ html.dark .form-input::placeholder {
 
 /* ── Print Styles ───────────────────────────────── */
 @media print {
+
   .no-print,
   .a11y-bar {
     display: none !important;

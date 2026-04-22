@@ -14,7 +14,7 @@ export default function LanguageSelect() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-theme(spacing.20))] bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+    <div className="h-[calc(100vh-5.5rem)] bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-6 relative overflow-hidden">
 
       {/* Decorative background overlay */}
       <div className="absolute inset-0 bg-slate-100 bg-opacity-50 pointer-events-none -translate-x-1/2 -skew-x-12 transform-gpu"></div>

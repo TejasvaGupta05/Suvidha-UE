@@ -23,45 +23,44 @@ export default function CategorySelect() {
   }
 
   return (
-    <div className="flex-1 flex flex-col p-8 fade-in h-screen bg-surface">
+    <div className="flex-1 flex flex-col p-8 fade-in h-[calc(100vh-5.5rem)] bg-surface overflow-hidden">
       {/* Header */}
-      <div className="flex items-center mb-8">
-        <button 
+      <div className="flex items-center mb-4">
+        <button
           onClick={() => navigate('/home')}
-          className="p-4 rounded-2xl bg-white shadow-sm border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 active:scale-95 transition-all"
+          className="p-3 rounded-2xl bg-white shadow-sm border border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 active:scale-95 transition-all"
         >
-          <ArrowLeft size={32} />
+          <ArrowLeft size={28} />
         </button>
       </div>
 
       <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col justify-center">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">{t('whatReport')}</h1>
-          <p className="text-xl text-gray-600">
+        <div className="text-center mb-4">
+          <h1 className="text-3xl font-bold text-gray-900 mb-1">{t('whatReport')}</h1>
+          <p className="text-lg text-gray-600">
             {t('selectCategory')}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {categories.map((category) => (
             <motion.button
               key={category.id}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => handleSelect(category.id)}
-              className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-6 hover:border-blue-500 hover:shadow-md transition-all group focus:outline-none focus:ring-4 focus:ring-blue-400"
+              className="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-3 hover:border-blue-500 hover:shadow-md transition-all group focus:outline-none focus:ring-4 focus:ring-blue-400"
             >
-              <div className="text-6xl group-hover:scale-110 transition-transform duration-300">
+              <div className="text-5xl group-hover:scale-110 transition-transform duration-300">
                 {category.icon}
               </div>
-              <span className="text-2xl font-bold text-gray-800 text-center">
+              <span className="text-lg font-bold text-gray-800 text-center">
                 {category.label}
               </span>
             </motion.button>
           ))}
         </div>
-
-        <p className="text-center text-gray-500 mt-12 text-lg">
+        <p className="text-center text-gray-500 mt-4 text-base">
           {t('complaintRouteInfo')}
         </p>
       </div>

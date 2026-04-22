@@ -1,7 +1,7 @@
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { CheckCircle2, Copy, Home, ExternalLink } from 'lucide-react'
+import { CheckCircle2, Copy, Home, ExternalLink, FileText } from 'lucide-react'
 
 export default function SuccessScreen() {
   const { trackingId } = useParams()
@@ -37,12 +37,12 @@ export default function SuccessScreen() {
       await navigator.clipboard.writeText(trackingId)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
-    } catch {}
+    } catch { }
   }
 
   return (
     <section
-      className="flex-1 flex flex-col items-center justify-center min-h-[calc(100vh-5rem)] px-4 py-10"
+      className="flex-1 flex flex-col items-center justify-center h-[calc(100vh-5.5rem)] px-4 py-10 overflow-hidden"
       aria-label="Complaint submitted successfully"
     >
       <motion.div
@@ -140,11 +140,10 @@ export default function SuccessScreen() {
                 { step: '4', text: 'Issue resolved', done: false },
               ].map(s => (
                 <div key={s.step} className="flex items-center gap-3" role="listitem">
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
-                    s.done
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${s.done
                       ? 'bg-success-500 text-white'
                       : 'bg-gray-100 text-gray-400'
-                  }`}>
+                    }`}>
                     {s.done ? '✓' : s.step}
                   </div>
                   <span className={`text-base font-medium ${s.done ? 'text-gray-800' : 'text-gray-400'}`}>
@@ -156,15 +155,29 @@ export default function SuccessScreen() {
           </>
         )}
 
-        {/* Actions */}
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col sm:flex-row gap-4 w-full">
+          <motion.button
+            onClick={() => {
+              setCopied(true)
+              setTimeout(() => setCopied(false), 2000)
+            }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="touch-target w-full flex-1 flex flex-col items-center justify-center bg-emerald-600 text-white font-bold text-xl py-5 rounded-2xl shadow-lg hover:bg-emerald-700 transition-colors mb-4 gap-2"
+            aria-label="Print Thermal Receipt"
+          >
+            <FileText className="w-6 h-6" />
+            Print Receipt
+          </motion.button>
+          
           <motion.button
             onClick={() => navigate('/')}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="touch-target w-full flex-1 flex flex-col items-center justify-center bg-assam-blue text-white font-bold text-xl py-5 rounded-2xl shadow-lg hover:bg-blue-900 transition-colors mb-4"
+            className="touch-target w-full flex-1 flex flex-col items-center justify-center bg-assam-blue text-white font-bold text-xl py-5 rounded-2xl shadow-lg hover:bg-blue-900 transition-colors mb-4 gap-2"
             aria-label="Return to home screen"
           >
+            <Home className="w-6 h-6" />
             Return to Main Menu
           </motion.button>
         </div>

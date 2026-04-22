@@ -1,16 +1,43 @@
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
+import { WifiOff } from 'lucide-react'
 import LanguageSelect from './pages/LanguageSelect'
 import MainMenu from './pages/MainMenu'
 import ServiceScreen from './pages/ServiceScreen'
 import CategorySelect from './pages/CategorySelect'
 import QRDisplay from './pages/QRDisplay'
 import ComplaintForm from './pages/ComplaintForm'
+import ComplaintReview from './pages/ComplaintReview'
 import SuccessScreen from './pages/SuccessScreen'
 import PayBillFlow from './pages/PayBillFlow'
 import NewConnectionFlow from './pages/NewConnectionFlow'
 import Header from './components/Header'
 import AccessibilityBar from './components/AccessibilityBar'
+
+function OfflineBanner() {
+  const [isOffline, setIsOffline] = useState(!navigator.onLine)
+
+  useEffect(() => {
+    const handleOnline = () => setIsOffline(false)
+    const handleOffline = () => setIsOffline(true)
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+    return () => {
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+    }
+  }, [])
+
+  if (!isOffline) return null
+
+  return (
+    <div className="bg-red-600 text-white font-bold py-2 px-4 flex items-center justify-center gap-2 z-[60] relative">
+      <WifiOff className="w-5 h-5" />
+      <span>System Offline. Data will sync automatically when network is restored.</span>
+    </div>
+  )
+}
 
 function App() {
   return (
@@ -21,10 +48,11 @@ function App() {
           Skip to main content
         </a>
 
-        <div className="min-h-screen flex flex-col">
+        <div className="h-screen flex flex-col overflow-hidden">
+          <OfflineBanner />
           <AccessibilityBar />
           <Header />
-          <main id="main-content" role="main" className="flex-1">
+          <main id="main-content" role="main" className="flex-1 overflow-hidden">
             <Routes>
               {/* Kiosk terminal screens */}
               <Route path="/" element={<LanguageSelect />} />
@@ -34,6 +62,7 @@ function App() {
               <Route path="/service/:serviceId/new" element={<NewConnectionFlow />} />
               <Route path="/categories" element={<CategorySelect />} />
               <Route path="/qr/:sessionId" element={<QRDisplay />} />
+              <Route path="/review/:sessionId" element={<ComplaintReview />} />
 
               {/* Mobile screens (after QR scan) */}
               <Route path="/report/:sessionId" element={<ComplaintForm />} />
