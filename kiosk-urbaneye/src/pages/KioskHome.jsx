@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Monitor, ArrowRight, Clock, MapPin, FileText } from 'lucide-react'
-import IdleOverlay from '../components/IdleOverlay'
-
-const IDLE_TIMEOUT = 60000 // 60 seconds
 
 const features = [
   { icon: FileText, label: 'Report Issues', desc: 'File civic complaints instantly' },
@@ -14,24 +11,6 @@ const features = [
 
 export default function KioskHome() {
   const navigate = useNavigate()
-  const [isIdle, setIsIdle] = useState(false)
-  const idleTimer = useRef(null)
-
-  const resetIdle = () => {
-    setIsIdle(false)
-    clearTimeout(idleTimer.current)
-    idleTimer.current = setTimeout(() => setIsIdle(true), IDLE_TIMEOUT)
-  }
-
-  useEffect(() => {
-    resetIdle()
-    const events = ['touchstart', 'mousedown', 'mousemove', 'keydown']
-    events.forEach(e => window.addEventListener(e, resetIdle))
-    return () => {
-      clearTimeout(idleTimer.current)
-      events.forEach(e => window.removeEventListener(e, resetIdle))
-    }
-  }, [])
 
   const handleStart = () => {
     navigate('/home')
@@ -39,10 +18,6 @@ export default function KioskHome() {
 
   return (
     <>
-      <AnimatePresence>
-        {isIdle && <IdleOverlay onDismiss={resetIdle} />}
-      </AnimatePresence>
-
       <section
         className="flex-1 flex flex-col items-center justify-center min-h-[calc(100vh-5rem)] px-4 py-8"
         aria-label="Welcome to UrbanEye Grievance Portal"

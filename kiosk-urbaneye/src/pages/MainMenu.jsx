@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Zap, Flame, Building2, LayoutGrid, QrCode } from 'lucide-react'
-import IdleOverlay from '../components/IdleOverlay'
 import { useLanguage } from '../context/LanguageContext'
 
-const IDLE_TIMEOUT = 60000 // 60 seconds
 
 const deptServices = [
   { id: 'electricity', icon: Zap, color: 'from-yellow-400 to-amber-600', path: '/service/electricity', accent: 'border-yellow-400' },
@@ -16,31 +14,9 @@ const deptServices = [
 export default function MainMenu() {
   const navigate = useNavigate()
   const { t } = useLanguage()
-  const [isIdle, setIsIdle] = useState(false)
-  const idleTimer = useRef(null)
-
-  const resetIdle = () => {
-    setIsIdle(false)
-    clearTimeout(idleTimer.current)
-    idleTimer.current = setTimeout(() => setIsIdle(true), IDLE_TIMEOUT)
-  }
-
-  useEffect(() => {
-    resetIdle()
-    const events = ['touchstart', 'mousedown', 'mousemove', 'keydown']
-    events.forEach(e => window.addEventListener(e, resetIdle))
-    return () => {
-      clearTimeout(idleTimer.current)
-      events.forEach(e => window.removeEventListener(e, resetIdle))
-    }
-  }, [])
 
   return (
     <>
-      <AnimatePresence>
-        {isIdle && <IdleOverlay onDismiss={resetIdle} />}
-      </AnimatePresence>
-
       <section className="flex-1 flex flex-col h-[calc(100vh-5.5rem)] bg-surface overflow-hidden" aria-label="Main Menu">
 
         {/* Title */}

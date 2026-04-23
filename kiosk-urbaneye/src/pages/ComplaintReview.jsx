@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Check, Edit2, Send, Loader2, MapPin, Smartphone, FileText, Image as ImageIcon } from 'lucide-react'
 
@@ -8,16 +8,39 @@ export default function ComplaintReview() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
 
-  // This would normally be fetched from the backend via websocket/polling
-  const mockSyncData = {
-    category: sessionId?.split('-')[0] || 'Unknown',
-    name: 'Rajesh Kumar',
-    phone: '9876543210',
-    description: 'There is a severe water pipeline leak in Sector 4 turning the road into a puddle. This needs immediate fixing as water is being wasted.',
-    location: '28.6139° N, 77.2090° E (Sector 4, Main Road)',
-    images: 2,
-    priority: 'High'
+  const locationParams = useLocation()
+  
+  // Use location state data, or fallback to a mock matching the exact structure for direct visits
+  const fallbackData = {
+    photos: [{ url: "", description: "Pothole front view" }],
+    location: {
+      latitude: 28.6139,
+      longitude: 77.2090,
+      address: "Sector 4, Main Road",
+      landmark: "Near City Mall",
+      city: "New Delhi",
+      state: "Delhi",
+      pincode: "110001"
+    },
+    problem: {
+      category: sessionId?.split('-')[0] || "Pothole",
+      description: "There is a severe water pipeline leak in Sector 4 turning the road into a puddle. This needs immediate fixing as water is being wasted.",
+      severity: "High"
+    },
+    department: {
+      name: "Municipal Corporation",
+      subDepartment: "Road Maintenance"
+    },
+    complaintFiler: {
+      name: "Rajesh Kumar",
+      phone: "9876543210",
+      email: "rajesh@example.com",
+      address: "123, Sector 3, Delhi",
+      userId: "USR-12345"
+    }
   }
+
+  const data = locationParams.state?.complaintData || fallbackData
 
   const handleSubmit = async () => {
     setLoading(true)
@@ -56,20 +79,31 @@ export default function ComplaintReview() {
             
             {/* Left Column */}
             <div className="space-y-6">
-              <DataCard icon={FileText} label="Category" value={mockSyncData.category} />
-              <DataCard icon={Smartphone} label="Contact" value={`${mockSyncData.name} • ${mockSyncData.phone}`} />
-              <DataCard icon={MapPin} label="Location GPS" value={mockSyncData.location} />
+              <DataCard icon={FileText} label="Category / Dept" value={`${data.problem.category} (${data.department?.name || 'Unknown'})`} />
+              <DataCard icon={Smartphone} label="Contact" value={`${data.complaintFiler.name} • ${data.complaintFiler.phone}`} />
+              <DataCard icon={MapPin} label="Location GPS" value={`${data.location.latitude}°, ${data.location.longitude}° (${data.location.address})`} />
               
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100">
                 <div className="flex items-center gap-2 text-slate-500 font-semibold mb-3">
                   <ImageIcon className="w-5 h-5" /> Evidence
                 </div>
-                <div className="flex gap-4">
-                  {[1, 2].map(img => (
-                    <div key={img} className="w-24 h-24 bg-slate-200 rounded-xl flex items-center justify-center border-2 border-dashed border-slate-300 text-slate-400">
-                      IMG_{img}
+                <div className="flex gap-4 overflow-x-auto">
+                  {data.photos && data.photos.length > 0 ? (
+                    data.photos.map((img, idx) => (
+                      img.url ? (
+                        <img key={idx} src={img.url} alt={img.description || 'Evidence'} className="w-24 h-24 object-cover rounded-xl border border-slate-200" />
+                      ) : (
+                        <div key={idx} className="w-24 h-24 bg-slate-200 rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-slate-300 text-slate-400 text-xs text-center p-2">
+                          <span>IMG_{idx+1}</span>
+                          <span className="truncate w-full mt-1">{img.description}</span>
+                        </div>
+                      )
+                    ))
+                  ) : (
+                    <div className="w-24 h-24 bg-slate-200 rounded-xl flex items-center justify-center border-2 border-dashed border-slate-300 text-slate-400">
+                      No Photo
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             </div>
@@ -79,13 +113,13 @@ export default function ComplaintReview() {
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex-1">
                 <div className="text-slate-500 font-semibold mb-3">Description</div>
                 <p className="text-xl text-slate-800 leading-relaxed font-medium">
-                  "{mockSyncData.description}"
+                  "{data.problem.description}"
                 </p>
               </div>
 
               <div className="bg-rose-50 p-6 rounded-2xl border border-rose-100">
                 <div className="text-rose-500 font-semibold mb-1">Priority Mapping</div>
-                <p className="text-2xl text-rose-700 font-bold">{mockSyncData.priority}</p>
+                <p className="text-2xl text-rose-700 font-bold">{data.problem.severity}</p>
               </div>
             </div>
 

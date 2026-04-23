@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Monitor, Hand } from 'lucide-react'
 
-export default function IdleOverlay({ onDismiss }) {
+export default function IdleOverlay({ onDismiss, countdown, isLoggedIn }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -30,8 +30,12 @@ export default function IdleOverlay({ onDismiss }) {
         transition={{ repeat: Infinity, duration: 2 }}
         className="text-white text-xl sm:text-2xl font-display font-semibold"
       >
-        Touch anywhere to continue
+        {isLoggedIn ? `Auto-logout in ${countdown}s` : `Returning to start in ${countdown}s`}
       </motion.p>
+      
+      <p className="mt-2 text-white/80 font-medium">
+        Touch anywhere to continue
+      </p>
 
       <p className="mt-3 text-white/40 text-sm">
         UrbanEye — Smart City Grievance Portal

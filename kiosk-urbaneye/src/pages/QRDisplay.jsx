@@ -18,8 +18,14 @@ export default function QRDisplay() {
   // Extract category from session ID
   const category = sessionId?.split('-')[0] || 'complaint'
 
-  // Build the complaint URL (for QR)
-  const complaintUrl = `${window.location.origin}/report/${sessionId}`
+  // ==========================================
+  // ⚠️ DEMO SETUP: PASTE YOUR TUNNEL URL HERE 
+  // ==========================================
+  // If you use Cloudflare (npx untun@latest tunnel http://localhost:5000), paste the URL here:
+  const TUNNEL_URL = 'https://urbaneye-kiosk-app.loca.lt' 
+  
+  // Encode the direct URL to the new Mobile App served via your tunnel
+  const qrData = `${TUNNEL_URL}/mobile.html?session=${sessionId}`
 
   useEffect(() => {
     timerRef.current = setInterval(() => {
@@ -45,14 +51,23 @@ export default function QRDisplay() {
     setTimeLeft(QR_EXPIRY)
   }
 
-  // Simulate mobile app completing the form
+  // Poll backend for mobile app submission
   useEffect(() => {
-    const simulationTimer = setTimeout(() => {
-      // In a real app we would poll a backend or use websockets to detect when the mobile user finished form submission
-      navigate(`/review/${sessionId}`)
-    }, 6000)
+    const pollInterval = setInterval(async () => {
+      try {
+        const res = await fetch(`http://localhost:5000/api/complaint-sync/${sessionId}`)
+        const json = await res.json()
+        
+        if (json.status === 'success' && json.data) {
+          clearInterval(pollInterval)
+          navigate(`/review/${sessionId}`, { state: { complaintData: json.data } })
+        }
+      } catch (err) {
+        // Silently ignore polling network errors
+      }
+    }, 2000)
 
-    return () => clearTimeout(simulationTimer)
+    return () => clearInterval(pollInterval)
   }, [navigate, sessionId])
 
   return (
@@ -98,7 +113,7 @@ export default function QRDisplay() {
 
         {/* QR Code */}
         <div className="my-8 flex justify-center">
-          <QRCodeBlock value={complaintUrl} category={category} />
+          <QRCodeBlock value={qrData} category={category} />
         </div>
 
         {/* Timer */}

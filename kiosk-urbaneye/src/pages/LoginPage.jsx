@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Smartphone, Fingerprint, ArrowRight, Loader2, CheckCircle2, ArrowLeft } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
+import NumPad from '../components/NumPad'
 
 export default function LoginPage() {
   const { t } = useLanguage()
@@ -48,7 +49,7 @@ export default function LoginPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-white rounded-3xl shadow-2xl overflow-hidden w-full max-w-2xl border border-gray-100"
+          className="bg-white rounded-3xl shadow-2xl overflow-hidden w-full max-w-4xl border border-gray-100"
         >
           {/* Header */}
           <div className="bg-slate-50 border-b border-gray-100 px-8 py-6 flex items-center justify-center relative">
@@ -114,32 +115,38 @@ export default function LoginPage() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
-                  className="w-full flex flex-col items-center"
+                  className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
                 >
-                  <div className="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-assam-blue mb-6">
-                    <Smartphone className="w-10 h-10" />
-                  </div>
-                  <p className="text-2xl font-bold text-gray-800 mb-2">{t('enterNumber') || "Enter Mobile Number"}</p>
-                  <p className="text-lg text-gray-500 text-center mb-8">{t('needMobile') || "We'll send an OTP for verification"}</p>
-                  
-                  <input 
-                    type="tel"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value.replace(/\D/g, ''))}
-                    placeholder="Enter 10-digit number"
-                    maxLength={10}
-                    className="w-full max-w-md h-20 text-center text-4xl font-mono bg-gray-50 border-2 border-gray-300 rounded-2xl focus:border-assam-blue focus:ring-4 focus:ring-blue-200 outline-none transition-all mb-8"
-                    autoFocus
-                  />
+                  <div className="flex flex-col items-center justify-center">
+                    <div className="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-assam-blue mb-6">
+                      <Smartphone className="w-10 h-10" />
+                    </div>
+                    <p className="text-2xl font-bold text-gray-800 mb-2">{t('enterNumber') || "Enter Mobile Number"}</p>
+                    <p className="text-lg text-gray-500 text-center mb-8">{t('needMobile') || "We'll send an OTP for verification"}</p>
+                    
+                    <input 
+                      type="tel"
+                      value={inputValue}
+                      onChange={(e) => setInputValue(e.target.value.replace(/\D/g, ''))}
+                      placeholder="Enter 10-digit number"
+                      maxLength={10}
+                      className="w-full max-w-md h-20 text-center text-4xl font-mono bg-gray-50 border-2 border-gray-300 rounded-2xl focus:border-assam-blue focus:ring-4 focus:ring-blue-200 outline-none transition-all mb-8"
+                      readOnly
+                    />
 
-                  <button 
-                    onClick={() => handleSimulateVerify('phone')}
-                    disabled={inputValue.length !== 10 || loading}
-                    className="w-full max-w-md h-16 rounded-xl bg-assam-blue text-white text-xl font-bold hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 transition-colors"
-                  >
-                    {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : null}
-                    Send OTP & Verify
-                  </button>
+                    <button 
+                      onClick={() => handleSimulateVerify('phone')}
+                      disabled={inputValue.length !== 10 || loading}
+                      className="w-full max-w-md h-16 rounded-xl bg-assam-blue text-white text-xl font-bold hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 transition-colors"
+                    >
+                      {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : null}
+                      Send OTP & Verify
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-center bg-slate-50 p-6 rounded-3xl border-2 border-slate-100">
+                    <NumPad value={inputValue} onChange={setInputValue} maxLength={10} />
+                  </div>
                 </motion.div>
               )}
 
@@ -150,32 +157,38 @@ export default function LoginPage() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
-                  className="w-full flex flex-col items-center"
+                  className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
                 >
-                  <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-6">
-                    <Fingerprint className="w-10 h-10" />
-                  </div>
-                  <p className="text-2xl font-bold text-gray-800 mb-2">Aadhaar Verification</p>
-                  <p className="text-lg text-gray-500 text-center mb-8">{t('enterAadhar') || "Enter 12-digit Aadhaar number"}</p>
-                  
-                  <input 
-                    type="text"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value.replace(/\D/g, ''))}
-                    placeholder="XXXX XXXX XXXX"
-                    maxLength={12}
-                    className="w-full max-w-md h-20 text-center text-4xl font-mono bg-gray-50 border-2 border-gray-300 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-200 outline-none transition-all mb-8 tracking-widest"
-                    autoFocus
-                  />
+                  <div className="flex flex-col items-center justify-center">
+                    <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-6">
+                      <Fingerprint className="w-10 h-10" />
+                    </div>
+                    <p className="text-2xl font-bold text-gray-800 mb-2">Aadhaar Verification</p>
+                    <p className="text-lg text-gray-500 text-center mb-8">{t('enterAadhar') || "Enter 12-digit Aadhaar number"}</p>
+                    
+                    <input 
+                      type="text"
+                      value={inputValue}
+                      onChange={(e) => setInputValue(e.target.value.replace(/\D/g, ''))}
+                      placeholder="XXXX XXXX XXXX"
+                      maxLength={12}
+                      className="w-full max-w-md h-20 text-center text-4xl font-mono bg-gray-50 border-2 border-gray-300 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-200 outline-none transition-all mb-8 tracking-widest"
+                      readOnly
+                    />
 
-                  <button 
-                    onClick={() => handleSimulateVerify('aadhaar')}
-                    disabled={inputValue.length !== 12 || loading}
-                    className="w-full max-w-md h-16 rounded-xl bg-emerald-600 text-white text-xl font-bold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 transition-colors"
-                  >
-                    {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : null}
-                    Verify Aadhaar
-                  </button>
+                    <button 
+                      onClick={() => handleSimulateVerify('aadhaar')}
+                      disabled={inputValue.length !== 12 || loading}
+                      className="w-full max-w-md h-16 rounded-xl bg-emerald-600 text-white text-xl font-bold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 transition-colors"
+                    >
+                      {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : null}
+                      Verify Aadhaar
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-center bg-slate-50 p-6 rounded-3xl border-2 border-slate-100">
+                    <NumPad value={inputValue} onChange={setInputValue} maxLength={12} />
+                  </div>
                 </motion.div>
               )}
 

@@ -4,6 +4,7 @@ import { LanguageProvider } from './context/LanguageContext'
 import { WifiOff } from 'lucide-react'
 import { AccessibilityProvider } from './context/AccessibilityContext'
 import { AuthProvider } from './context/AuthContext'
+import AutoLogoutManager from './components/AutoLogoutManager'
 import ProtectedRoute from './components/ProtectedRoute'
 import LoginPage from './pages/LoginPage'
 import ProfilePage from './pages/ProfilePage'
@@ -58,9 +59,10 @@ function App() {
           Skip to main content
         </a>
 
-        <div className="h-screen flex flex-col overflow-hidden">
-          <OfflineBanner />
-          <AccessibilityBar />
+        <AutoLogoutManager>
+          <div className="h-screen flex flex-col overflow-hidden">
+            <OfflineBanner />
+            <AccessibilityBar />
           <Header />
           <RouteAnnouncer />
           <main id="main-content" role="main" className="flex-1 overflow-hidden">
@@ -85,6 +87,7 @@ function App() {
             </Routes>
           </main>
         </div>
+        </AutoLogoutManager>
           </AuthProvider>
         </BrowserRouter>
       </AccessibilityProvider>
