@@ -22,7 +22,7 @@ export default function QRDisplay() {
   // ⚠️ DEMO SETUP: PASTE YOUR TUNNEL URL HERE 
   // ==========================================
   // If you use Cloudflare (npx untun@latest tunnel http://localhost:5000), paste the URL here:
-  const TUNNEL_URL = 'https://urbaneye-kiosk-app.loca.lt' 
+  const TUNNEL_URL = 'https://suvidha-kiosk-sync.onrender.com' 
   
   // Encode the direct URL to the new Mobile App served via your tunnel
   const qrData = `${TUNNEL_URL}/mobile.html?session=${sessionId}`
@@ -55,7 +55,8 @@ export default function QRDisplay() {
   useEffect(() => {
     const pollInterval = setInterval(async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/complaint-sync/${sessionId}`)
+        // We must poll the exact same Tunnel/Render URL that the phone sends data to
+        const res = await fetch(`${TUNNEL_URL}/api/complaint-sync/${sessionId}`)
         const json = await res.json()
         
         if (json.status === 'success' && json.data) {
